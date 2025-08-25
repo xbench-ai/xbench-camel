@@ -94,6 +94,7 @@ class GeminiModel(OpenAICompatibleModel):
         if model_config_dict is None:
             model_config_dict = GeminiConfig().as_dict()
         api_key = api_key or os.environ.get("GEMINI_API_KEY")
+        print("THE API KEY:", api_key)
         url = url or os.environ.get(
             "GEMINI_API_BASE_URL",
             "https://generativelanguage.googleapis.com/v1beta/openai/",

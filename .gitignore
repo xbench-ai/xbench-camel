@@ -463,3 +463,14 @@ yarn-error.log*
 
 # Yarn Integrity file
 .yarn-integrity
+
+# xbench related content
+/xbench/answer_attachment
+/xbench/benchmark_attachment
+/xbench/answer.jsonl
+/xbench/benchmark.jsonl
+
+# Result related content
+/workspace
+/result
+

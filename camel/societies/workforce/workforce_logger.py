@@ -279,33 +279,53 @@ class WorkforceLogger:
             metadata=metadata or {},
         )
 
+    # def dump_to_json(self, file_path: str) -> None:
+    #     r"""Dumps all log entries to a JSON file.
+
+    #     Args:
+    #         file_path (str): The path to the JSON file.
+    #     """
+
+    #     def json_serializer_default(o: Any) -> Any:
+    #         if isinstance(o, ToolCallingRecord):
+    #             return o.as_dict()
+    #         # Let the default encoder raise the TypeError for other types
+    #         raise TypeError(
+    #             f"Object of type {o.__class__.__name__} is not "
+    #             f"JSON serializable"
+    #         )
+
+    #     try:
+    #         with open(file_path, 'w') as f:
+    #             json.dump(
+    #                 self.log_entries,
+    #                 f,
+    #                 indent=4,
+    #                 default=json_serializer_default,
+    #             )
+    #     except IOError as e:
+    #         # Consider using camel.logger for this kind of internal error
+    #         logger.error(f"Error dumping logs to JSON: {e}")
+
     def dump_to_json(self, file_path: str) -> None:
-        r"""Dumps all log entries to a JSON file.
+        r"""Append all log entries as a single JSON object on one line.
 
         Args:
-            file_path (str): The path to the JSON file.
+            file_path (str): The path to the JSONL file.
         """
-
         def json_serializer_default(o: Any) -> Any:
             if isinstance(o, ToolCallingRecord):
                 return o.as_dict()
-            # Let the default encoder raise the TypeError for other types
-            raise TypeError(
-                f"Object of type {o.__class__.__name__} is not "
-                f"JSON serializable"
-            )
+            raise TypeError(f"Object of type {o.__class__.__name__} is not JSON serializable")
 
         try:
-            with open(file_path, 'w') as f:
-                json.dump(
-                    self.log_entries,
-                    f,
-                    indent=4,
-                    default=json_serializer_default,
-                )
+            with open(file_path, "a") as f:
+                json.dump(self.log_entries, f, default=json_serializer_default)
+                f.write("\n")
         except IOError as e:
-            # Consider using camel.logger for this kind of internal error
-            logger.error(f"Error dumping logs to JSON: {e}")
+            logger.error(f"Error dumping logs to JSONL: {e}")
+
+
 
     def _get_all_tasks_in_hierarchy(
         self, task_id: str

@@ -55,8 +55,21 @@ from camel.utils.commons import api_keys_required
 
 logger = get_logger(__name__)
 
-WORKING_DIRECTORY = os.environ.get("CAMEL_WORKDIR") or os.path.abspath(
-    "working_dir/"
+# WORKING_DIRECTORY = os.environ.get("CAMEL_WORKDIR") or os.path.abspath(
+#     "working_dir/"
+# )
+
+
+import sys
+import json
+from dotenv import load_dotenv
+import os
+load_dotenv()
+
+IDX, MODEL, CURRENT_TIME = str(sys.argv[1]), str(sys.argv[2]), str(sys.argv[3])
+# WORKING_DIRECTORY = f"./result/{CURRENT_TIME}/{MODEL}/{IDX}"
+WORKING_DIRECTORY = os.path.abspath(
+    f"./result/{CURRENT_TIME}/{MODEL}/{IDX}"
 )
 
 
@@ -140,7 +153,7 @@ def developer_agent_factory(
 
     # Get enhanced tools
     tools = [
-        HumanToolkit().ask_human_via_console,
+        # HumanToolkit().ask_human_via_console,
         *terminal_toolkit.get_tools(),
         *note_toolkit.get_tools(),
         *web_deploy_toolkit.get_tools(),
@@ -271,8 +284,6 @@ these tips to maximize your effectiveness:
 </terminal_tips>
 
 <collaboration_and_assistance>
-- If you get stuck, encounter an issue you cannot solve (like a CAPTCHA),
-    or need clarification, use the `ask_human_via_console` tool.
 - Document your progress and findings in notes so other agents can build
     upon your work.
 </collaboration_and_assistance>
@@ -355,7 +366,7 @@ def search_agent_factory(
     tools = [
         *web_toolkit_custom.get_tools(),
         *enhanced_shell_exec,
-        HumanToolkit().ask_human_via_console,
+        # HumanToolkit().ask_human_via_console,
         *note_toolkit.get_tools(),
         *search_toolkit,
         *terminal_toolkit.get_tools(),
@@ -510,7 +521,7 @@ def document_agent_factory(
     tools = [
         *file_write_toolkit.get_tools(),
         *pptx_toolkit.get_tools(),
-        HumanToolkit().ask_human_via_console,
+        # HumanToolkit().ask_human_via_console,
         *mark_it_down_toolkit.get_tools(),
         *excel_toolkit.get_tools(),
         *note_toolkit.get_tools(),
@@ -707,7 +718,7 @@ def multi_modal_agent_factory(model: BaseModelBackend, task_id: str):
         *audio_analysis_toolkit.get_tools(),
         *image_analysis_toolkit.get_tools(),
         *openai_image_toolkit.get_tools(),
-        HumanToolkit().ask_human_via_console,
+        # HumanToolkit().ask_human_via_console,
         *search_toolkit,
         *terminal_toolkit.get_tools(),
         *note_toolkit.get_tools(),
@@ -897,16 +908,96 @@ summary of your actions.
             *reddit_toolkit.get_tools(),
             *notion_toolkit.get_tools(),
             *slack_toolkit.get_tools(),
-            HumanToolkit().ask_human_via_console,
+            # HumanToolkit().ask_human_via_console,
             *search_toolkit,
             *terminal_toolkit.get_tools(),
             *note_toolkit.get_tools(),
         ],
     )
 
+def load_task_from_benchmark(idx: str):
+    # 获取传入的题目编号 (idx)
+    problem_idx = int(idx)
+    with open("xbench/benchmark.jsonl", "r", encoding="utf-8") as f:
+        lines = f.readlines()
+
+    if problem_idx < 1 or problem_idx > len(lines):
+        print(f"[Error] Invalid idx: {problem_idx}. Please choose a valid idx between 1 and {len(lines)}.")
+        sys.exit(1)
+
+    # 获取问题数据
+    entry = json.loads(lines[problem_idx - 1])
+   # 获取中文和英文问题并做空值检查
+    problem_zh = entry.get("problem_zh")  
+    problem_en = entry.get("problem_en")  
+
+    problem_zh = problem_zh.strip() if problem_zh else None
+    problem_en = problem_en.strip() if problem_en else None
+
+    # 处理中文问题和英文问题
+    if problem_zh:
+        problem_en = None  
+    elif problem_en:
+        problem_zh = None  
+
+    if not problem_zh and not problem_en:
+        print(f"[Warning] No valid problem fields in line {problem_idx}, skipping.")
+        sys.exit(1)
+        attachments = entry.get("attachment", [])
+
+        if not problem_zh and not problem_en:
+            print(f"[Warning] No 'problem_zh' or 'problem_en' field in line {problem_idx}, skipping.")
+            sys.exit(1)
+
+    # 拼接附件路径描述
+    attachments = entry.get("attachment", [])
+    attachment_reminder = ""
+    example_reminder = ""
+
+    attachment_dir = "xbench/benchmark_attachment"
+    abs_attachment_dir = os.path.abspath(attachment_dir)
+
+    if attachments:
+        attachment_paths = [
+            os.path.join(abs_attachment_dir, fn) for fn in attachments if fn
+        ]
+        if problem_zh:
+            attachment_reminder = "\n题目中对应附件保存在:\n" + "\n".join(attachment_paths) + "\n" 
+
+        else:
+            attachment_reminder = "\nThe attachments mentioned in the problem are saved in:\n" + "\n".join(attachment_paths) + "\n"
+           
+    # 拼接最终问题
+    task = ""
+
+    if problem_zh:
+        task += f"中文题目：\n{problem_zh}\n"
+        answer_reminder = "\n需要特别注意的是，题目中提到的附件应当被正确访问并加以利用。同时，使用相关的文件写入工具，按题目要求对结果进行保存"
+        # 让agent指出最终结果存储的位置
+        answer_reminder += "\n在你的回答中，请明确指出你将结果保存到哪个文件中。"
+       
+
+    if problem_en:
+        task += f"English Problem:\n{problem_en}\n"
+        answer_reminder = "\nPlease note that the attachments mentioned in the problem should be accessed and utilized properly. Additionally, use relevant file writing tools to save the results as required by the problem.\n"
+        answer_reminder += "\nIn your answer, please clearly indicate which file you will save the results to."
+
+    task += attachment_reminder
+    # task += example_reminder
+    task += answer_reminder
+    print("-------------the task is-----------------")
+    print(task)
+    print("-------------the task is-----------------")
+    return task
+
 
 async def main():
     # Ensure working directory exists
+    # Obtain current time from sys.args
+    # Result saved in: current_time/model/idx(which is also the working dir)
+    idx, model, current_time = IDX, MODEL, CURRENT_TIME
+    # WORKING_DIRECTORY = f"./result/{current_time}/{model}/{idx}"
+    LOG_FILE_DIRECTORY = f"./result/{current_time}/{model}"
     os.makedirs(WORKING_DIRECTORY, exist_ok=True)
 
     # google_drive_mcp_toolkit = GoogleDriveMCPToolkit(
@@ -924,21 +1015,61 @@ async def main():
     # await google_drive_mcp_toolkit.connect()
 
     # Create a single model backend for all agents
-    model_backend = ModelFactory.create(
-        model_platform=ModelPlatformType.OPENAI,
-        model_type=ModelType.GPT_4_1,
-        model_config_dict={
-            "stream": False,
-        },
-    )
+    if MODEL == "openai":
+        model_backend = ModelFactory.create(
+            model_platform=ModelPlatformType.OPENAI,
+            model_type=ModelType.GPT_4_1,
+            model_config_dict={
+                "stream": False,
+            },
+        )
 
-    model_backend_reason = ModelFactory.create(
-        model_platform=ModelPlatformType.OPENAI,
-        model_type=ModelType.GPT_4_1,
-        model_config_dict={
-            "stream": False,
-        },
-    )
+        model_backend_reason = ModelFactory.create(
+            model_platform=ModelPlatformType.OPENAI,
+            model_type=ModelType.GPT_4_1,
+            model_config_dict={
+                "stream": False,
+            },
+        )
+    
+    else if MODEL == "gemini":
+        model_backend = ModelFactory.create(
+            model_platform=ModelPlatformType.GEMINI,
+            model_type=ModelType.GEMINI_2_5_PRO,
+            model_config_dict={
+                "stream": False,
+            },
+        )
+
+        model_backend_reason = ModelFactory.create(
+            model_platform=ModelPlatformType.GEMINI,
+            model_type=ModelType.GEMINI_2_5_PRO,
+            model_config_dict={
+                "stream": False,
+            },
+        )
+    
+    else if MODEL == "claude":
+        model_backend = ModelFactory.create(
+            model_platform=ModelPlatformType.ANTHROPIC,
+            model_type=ModelType.CLAUDE_SONNET_4,
+            model_config_dict={
+                "stream": False,
+            },
+        )
+
+        model_backend_reason = ModelFactory.create(
+            model_platform=ModelPlatformType.ANTHROPIC,
+            model_type=ModelType.CLAUDE_SONNET_4,
+            model_config_dict={
+                "stream": False,
+            },
+        )
+    
+    else:
+        # If the model is not recognized, print an error message and exit
+        print(f"Error: Model '{model}' is not supported. Exiting...")
+        sys.exit(1)
 
     task_id = 'workforce_task'
 
@@ -1009,7 +1140,7 @@ MUST use this as the current date.
         "points.",
         model=model_backend,
         tools=[
-            HumanToolkit().ask_human_via_console,
+            # HumanToolkit().ask_human_via_console,
             *message_integration.register_toolkits(
                 NoteTakingToolkit(working_directory=WORKING_DIRECTORY)
             ).get_tools(),
@@ -1095,32 +1226,125 @@ MUST use this as the current date.
     )
 
     # specify the task to be solved
+    xbench_task = load_task_from_benchmark(idx)
     human_task = Task(
-        content=(
-            """
-search 10 different papers related to llm agent and write a html report about 
-them.
-            """
-        ),
-        id='0',
+        content = (xbench_task),
+        id = str(idx)
     )
 
-    # Use the async version directly to avoid hanging with async tools
-    await workforce.process_task_async(human_task)
+    try:
+        await workforce.process_task_async(human_task)
 
-    # Test WorkforceLogger features
-    print("\n--- Workforce Log Tree ---")
-    print(workforce.get_workforce_log_tree())
+        print("\n--- Workforce Log Tree ---")
+        print(workforce.get_workforce_log_tree())
 
-    print("\n--- Workforce KPIs ---")
-    kpis = workforce.get_workforce_kpis()
-    for key, value in kpis.items():
-        print(f"{key}: {value}")
+        print("\n--- Workforce KPIs ---")
+        kpis = workforce.get_workforce_kpis()
+        for key, value in kpis.items():
+            print(f"{key}: {value}")
 
-    log_file_path = "eigent_logs.json"
-    print(f"\n--- Dumping Workforce Logs to {log_file_path} ---")
-    workforce.dump_workforce_logs(log_file_path)
-    print(f"Logs dumped. Please check the file: {log_file_path}")
+        log_file_path = os.path.join(LOG_FILE_DIRECTORY, "eigent_logs.json")
+        print(f"\n--- Dumping Workforce Logs to {log_file_path} ---")
+        workforce.dump_workforce_logs(log_file_path)
+        print(f"Logs dumped. Please check the file: {log_file_path}")
+
+    finally:
+        # Clear threads
+        async def _maybe_await(x):
+            return await x if inspect.isawaitable(x) else x
+
+        for obj in (locals().get("workforce"), locals().get("msg_toolkit")):
+            if not obj:
+                continue
+            for name in ("shutdown", "close", "aclose"):
+                closer = getattr(obj, name, None)
+                if callable(closer):
+                    try:
+                        await _maybe_await(closer())
+                    except Exception:
+                        pass
+
+        try:
+            loop = asyncio.get_running_loop()
+        except RuntimeError:
+            loop = None
+
+        if loop is not None:
+            pending = {t for t in asyncio.all_tasks(loop=loop) if t is not asyncio.current_task()}
+            for t in pending:
+                t.cancel()
+            if pending:
+                try:
+                    await asyncio.gather(*pending, return_exceptions=True)
+                except Exception:
+                    pass
+
+            try:
+                await loop.shutdown_asyncgens()
+            except Exception:
+                pass
+
+            try:
+                if hasattr(loop, "shutdown_default_executor"):
+                    await loop.shutdown_default_executor()
+            except Exception:
+                pass
+
+            try:
+                await asyncio.sleep(0)
+            except Exception:
+                pass
+
+        try:
+            if psutil:
+                me = psutil.Process(os.getpid())
+                children = me.children(recursive=True)
+                for p in children:
+                    try:
+                        p.terminate()
+                    except Exception:
+                        pass
+                gone, alive = psutil.wait_procs(children, timeout=5)
+                for p in alive:
+                    try:
+                        p.kill()
+                    except Exception:
+                        pass
+            else:
+                try:
+                    os.killpg(os.getpgid(os.getpid()), signal.SIGTERM)
+                    time.sleep(1.0)
+                except Exception:
+                    pass
+        except Exception:
+            pass
+
+        try:
+            deadline = time.time() + 3.0  
+            for t in threading.enumerate():
+                if t is threading.current_thread() or t.daemon:
+                    continue
+                remaining = max(0.0, deadline - time.time())
+                try:
+                    t.join(timeout=remaining)
+                except Exception:
+                    pass
+        except Exception:
+            pass
+
+        try:
+            faulthandler.register(signal.SIGUSR1)
+        except Exception:
+            pass
+
+        try:
+            sys.stdout.flush(); sys.stderr.flush()
+        except Exception:
+            pass
+
+        if os.environ.get("FORCE_HARD_EXIT", "1") == "1":
+            os._exit(0)
+
 
 
 if __name__ == "__main__":

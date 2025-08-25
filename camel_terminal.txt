@@ -1,0 +1,324 @@
+CAMEL Terminal Session
+==================================================
+Working Directory: /home/ubuntu/qmwu/camel
+==================================================
+
+
+$ python3 -c "import openpyxl; import matplotlib.pyplot as plt; import numpy as np; wb = openpyxl.load_workbook('/home/ubuntu/qmwu/camel/result/20250823_214757/openai/9/data_analysis.xlsx', data_only=True); ws = wb['增长率前十及所占比例']; cats = []; vals = []; for row in ws.iter_rows(min_row=2, max_row=11, min_col=1, max_col=2): cats.append(str(row[0].value)); vals.append(float(str(row[1].value).replace(',',''))); fig, ax = plt.subplots(); wedges, texts, autotexts = ax.pie(vals, labels=cats, autopct='%1.1f%%', startangle=140, textprops={'fontsize':10}); ax.set_title('2025年6月全国地区比去年同期增长率前十指标的比例', fontsize=14); plt.axis('equal'); plt.tight_layout(); plt.savefig('/home/ubuntu/qmwu/camel/result/20250823_214757/openai/9/The_proportion_of_the_top_ten_indicators.jpg', dpi=300);"
+
+Stderr Output:
+  File "<string>", line 1
+    import openpyxl; import matplotlib.pyplot as plt; import numpy as np; wb = openpyxl.load_workbook('/home/ubuntu/qmwu/camel/result/20250823_214757/openai/9/data_analysis.xlsx', data_only=True); ws = wb['增长率前十及所占比例']; cats = []; vals = []; for row in ws.iter_rows(min_row=2, max_row=11, min_col=1, max_col=2): cats.append(str(row[0].value)); vals.append(float(str(row[1].value).replace(',',''))); fig, ax = plt.subplots(); wedges, texts, autotexts = ax.pie(vals, labels=cats, autopct='%1.1f%%', startangle=140, textprops={'fontsize':10}); ax.set_title('2025年6月全国地区比去年同期增长率前十指标的比例', fontsize=14); plt.axis('equal'); plt.tight_layout(); plt.savefig('/home/ubuntu/qmwu/camel/result/20250823_214757/openai/9/The_proportion_of_the_top_ten_indicators.jpg', dpi=300);
+                                                                                                                                                                                                                                                  ^^^
+SyntaxError: invalid syntax
+
+
+$ python3 << EOF
+import openpyxl
+import matplotlib.pyplot as plt
+wb = openpyxl.load_workbook('/home/ubuntu/qmwu/camel/result/20250823_214757/openai/9/data_analysis.xlsx', data_only=True)
+ws = wb['增长率前十及所占比例']
+cats = []
+vals = []
+for row in ws.iter_rows(min_row=2, max_row=11, min_col=1, max_col=2):
+    cats.append(str(row[0].value))
+    try:
+        vals.append(float(str(row[1].value).replace(',', '')))
+    except:
+        vals.append(0)
+fig, ax = plt.subplots()
+wedges, texts, autotexts = ax.pie(vals, labels=cats, autopct='%1.1f%%', startangle=140, textprops={'fontsize':10})
+ax.set_title('2025年6月全国地区比去年同期增长率前十指标的比例', fontsize=14)
+plt.axis('equal')
+plt.tight_layout()
+plt.savefig('/home/ubuntu/qmwu/camel/result/20250823_214757/openai/9/The_proportion_of_the_top_ten_indicators.jpg', dpi=300)
+EOF
+
+Stderr Output:
+<stdin>:17: UserWarning: Glyph 24180 (\N{CJK UNIFIED IDEOGRAPH-5E74}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 26376 (\N{CJK UNIFIED IDEOGRAPH-6708}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 20840 (\N{CJK UNIFIED IDEOGRAPH-5168}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 22269 (\N{CJK UNIFIED IDEOGRAPH-56FD}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 22320 (\N{CJK UNIFIED IDEOGRAPH-5730}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 21306 (\N{CJK UNIFIED IDEOGRAPH-533A}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 27604 (\N{CJK UNIFIED IDEOGRAPH-6BD4}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 21435 (\N{CJK UNIFIED IDEOGRAPH-53BB}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 21516 (\N{CJK UNIFIED IDEOGRAPH-540C}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 26399 (\N{CJK UNIFIED IDEOGRAPH-671F}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 22686 (\N{CJK UNIFIED IDEOGRAPH-589E}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 38271 (\N{CJK UNIFIED IDEOGRAPH-957F}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 29575 (\N{CJK UNIFIED IDEOGRAPH-7387}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 21069 (\N{CJK UNIFIED IDEOGRAPH-524D}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 21313 (\N{CJK UNIFIED IDEOGRAPH-5341}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 25351 (\N{CJK UNIFIED IDEOGRAPH-6307}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 26631 (\N{CJK UNIFIED IDEOGRAPH-6807}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 30340 (\N{CJK UNIFIED IDEOGRAPH-7684}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 20363 (\N{CJK UNIFIED IDEOGRAPH-4F8B}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 24037 (\N{CJK UNIFIED IDEOGRAPH-5DE5}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 19994 (\N{CJK UNIFIED IDEOGRAPH-4E1A}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 26426 (\N{CJK UNIFIED IDEOGRAPH-673A}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 22120 (\N{CJK UNIFIED IDEOGRAPH-5668}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 20154 (\N{CJK UNIFIED IDEOGRAPH-4EBA}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 22871 (\N{CJK UNIFIED IDEOGRAPH-5957}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 25104 (\N{CJK UNIFIED IDEOGRAPH-6210}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 21697 (\N{CJK UNIFIED IDEOGRAPH-54C1}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 31958 (\N{CJK UNIFIED IDEOGRAPH-7CD6}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 19975 (\N{CJK UNIFIED IDEOGRAPH-4E07}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 21544 (\N{CJK UNIFIED IDEOGRAPH-5428}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 21253 (\N{CJK UNIFIED IDEOGRAPH-5305}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 35013 (\N{CJK UNIFIED IDEOGRAPH-88C5}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 19987 (\N{CJK UNIFIED IDEOGRAPH-4E13}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 29992 (\N{CJK UNIFIED IDEOGRAPH-7528}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 35774 (\N{CJK UNIFIED IDEOGRAPH-8BBE}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 22791 (\N{CJK UNIFIED IDEOGRAPH-5907}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 21488 (\N{CJK UNIFIED IDEOGRAPH-53F0}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 30967 (\N{CJK UNIFIED IDEOGRAPH-78F7}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 30719 (\N{CJK UNIFIED IDEOGRAPH-77FF}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 30707 (\N{CJK UNIFIED IDEOGRAPH-77F3}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 65288 (\N{FULLWIDTH LEFT PARENTHESIS}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 25240 (\N{CJK UNIFIED IDEOGRAPH-6298}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 21547 (\N{CJK UNIFIED IDEOGRAPH-542B}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 20116 (\N{CJK UNIFIED IDEOGRAPH-4E94}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 27687 (\N{CJK UNIFIED IDEOGRAPH-6C27}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 21270 (\N{CJK UNIFIED IDEOGRAPH-5316}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 20108 (\N{CJK UNIFIED IDEOGRAPH-4E8C}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 65285 (\N{FULLWIDTH PERCENT SIGN}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 65289 (\N{FULLWIDTH RIGHT PARENTHESIS}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 38109 (\N{CJK UNIFIED IDEOGRAPH-94DD}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 21512 (\N{CJK UNIFIED IDEOGRAPH-5408}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 37329 (\N{CJK UNIFIED IDEOGRAPH-91D1}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 40092 (\N{CJK UNIFIED IDEOGRAPH-9C9C}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 12289 (\N{IDEOGRAPHIC COMMA}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 20919 (\N{CJK UNIFIED IDEOGRAPH-51B7}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 34255 (\N{CJK UNIFIED IDEOGRAPH-85CF}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 32905 (\N{CJK UNIFIED IDEOGRAPH-8089}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 31934 (\N{CJK UNIFIED IDEOGRAPH-7CBE}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 28860 (\N{CJK UNIFIED IDEOGRAPH-70BC}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 38108 (\N{CJK UNIFIED IDEOGRAPH-94DC}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 30005 (\N{CJK UNIFIED IDEOGRAPH-7535}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 35299 (\N{CJK UNIFIED IDEOGRAPH-89E3}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 21021 (\N{CJK UNIFIED IDEOGRAPH-521D}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 32423 (\N{CJK UNIFIED IDEOGRAPH-7EA7}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 24418 (\N{CJK UNIFIED IDEOGRAPH-5F62}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 24577 (\N{CJK UNIFIED IDEOGRAPH-6001}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 22609 (\N{CJK UNIFIED IDEOGRAPH-5851}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 26009 (\N{CJK UNIFIED IDEOGRAPH-6599}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 23646 (\N{CJK UNIFIED IDEOGRAPH-5C5E}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 20999 (\N{CJK UNIFIED IDEOGRAPH-5207}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 21066 (\N{CJK UNIFIED IDEOGRAPH-524A}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 24202 (\N{CJK UNIFIED IDEOGRAPH-5E8A}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 36816 (\N{CJK UNIFIED IDEOGRAPH-8FD0}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 21160 (\N{CJK UNIFIED IDEOGRAPH-52A8}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 22411 (\N{CJK UNIFIED IDEOGRAPH-578B}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 22810 (\N{CJK UNIFIED IDEOGRAPH-591A}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 36884 (\N{CJK UNIFIED IDEOGRAPH-9014}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 20056 (\N{CJK UNIFIED IDEOGRAPH-4E58}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 36710 (\N{CJK UNIFIED IDEOGRAPH-8F66}) missing from font(s) DejaVu Sans.
+<stdin>:17: UserWarning: Glyph 36742 (\N{CJK UNIFIED IDEOGRAPH-8F86}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 24180 (\N{CJK UNIFIED IDEOGRAPH-5E74}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 26376 (\N{CJK UNIFIED IDEOGRAPH-6708}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 20840 (\N{CJK UNIFIED IDEOGRAPH-5168}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 22269 (\N{CJK UNIFIED IDEOGRAPH-56FD}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 22320 (\N{CJK UNIFIED IDEOGRAPH-5730}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21306 (\N{CJK UNIFIED IDEOGRAPH-533A}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 27604 (\N{CJK UNIFIED IDEOGRAPH-6BD4}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21435 (\N{CJK UNIFIED IDEOGRAPH-53BB}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21516 (\N{CJK UNIFIED IDEOGRAPH-540C}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 26399 (\N{CJK UNIFIED IDEOGRAPH-671F}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 22686 (\N{CJK UNIFIED IDEOGRAPH-589E}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 38271 (\N{CJK UNIFIED IDEOGRAPH-957F}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 29575 (\N{CJK UNIFIED IDEOGRAPH-7387}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21069 (\N{CJK UNIFIED IDEOGRAPH-524D}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21313 (\N{CJK UNIFIED IDEOGRAPH-5341}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 25351 (\N{CJK UNIFIED IDEOGRAPH-6307}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 26631 (\N{CJK UNIFIED IDEOGRAPH-6807}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 30340 (\N{CJK UNIFIED IDEOGRAPH-7684}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 20363 (\N{CJK UNIFIED IDEOGRAPH-4F8B}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 24037 (\N{CJK UNIFIED IDEOGRAPH-5DE5}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 19994 (\N{CJK UNIFIED IDEOGRAPH-4E1A}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 26426 (\N{CJK UNIFIED IDEOGRAPH-673A}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 22120 (\N{CJK UNIFIED IDEOGRAPH-5668}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 20154 (\N{CJK UNIFIED IDEOGRAPH-4EBA}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 22871 (\N{CJK UNIFIED IDEOGRAPH-5957}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 25104 (\N{CJK UNIFIED IDEOGRAPH-6210}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21697 (\N{CJK UNIFIED IDEOGRAPH-54C1}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 31958 (\N{CJK UNIFIED IDEOGRAPH-7CD6}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 19975 (\N{CJK UNIFIED IDEOGRAPH-4E07}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21544 (\N{CJK UNIFIED IDEOGRAPH-5428}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21253 (\N{CJK UNIFIED IDEOGRAPH-5305}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 35013 (\N{CJK UNIFIED IDEOGRAPH-88C5}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 19987 (\N{CJK UNIFIED IDEOGRAPH-4E13}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 29992 (\N{CJK UNIFIED IDEOGRAPH-7528}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 35774 (\N{CJK UNIFIED IDEOGRAPH-8BBE}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 22791 (\N{CJK UNIFIED IDEOGRAPH-5907}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21488 (\N{CJK UNIFIED IDEOGRAPH-53F0}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 30967 (\N{CJK UNIFIED IDEOGRAPH-78F7}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 30719 (\N{CJK UNIFIED IDEOGRAPH-77FF}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 30707 (\N{CJK UNIFIED IDEOGRAPH-77F3}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 65288 (\N{FULLWIDTH LEFT PARENTHESIS}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 25240 (\N{CJK UNIFIED IDEOGRAPH-6298}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21547 (\N{CJK UNIFIED IDEOGRAPH-542B}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 20116 (\N{CJK UNIFIED IDEOGRAPH-4E94}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 27687 (\N{CJK UNIFIED IDEOGRAPH-6C27}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21270 (\N{CJK UNIFIED IDEOGRAPH-5316}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 20108 (\N{CJK UNIFIED IDEOGRAPH-4E8C}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 65285 (\N{FULLWIDTH PERCENT SIGN}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 65289 (\N{FULLWIDTH RIGHT PARENTHESIS}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 38109 (\N{CJK UNIFIED IDEOGRAPH-94DD}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21512 (\N{CJK UNIFIED IDEOGRAPH-5408}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 37329 (\N{CJK UNIFIED IDEOGRAPH-91D1}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 40092 (\N{CJK UNIFIED IDEOGRAPH-9C9C}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 12289 (\N{IDEOGRAPHIC COMMA}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 20919 (\N{CJK UNIFIED IDEOGRAPH-51B7}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 34255 (\N{CJK UNIFIED IDEOGRAPH-85CF}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 32905 (\N{CJK UNIFIED IDEOGRAPH-8089}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 31934 (\N{CJK UNIFIED IDEOGRAPH-7CBE}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 28860 (\N{CJK UNIFIED IDEOGRAPH-70BC}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 38108 (\N{CJK UNIFIED IDEOGRAPH-94DC}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 30005 (\N{CJK UNIFIED IDEOGRAPH-7535}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 35299 (\N{CJK UNIFIED IDEOGRAPH-89E3}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21021 (\N{CJK UNIFIED IDEOGRAPH-521D}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 32423 (\N{CJK UNIFIED IDEOGRAPH-7EA7}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 24418 (\N{CJK UNIFIED IDEOGRAPH-5F62}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 24577 (\N{CJK UNIFIED IDEOGRAPH-6001}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 22609 (\N{CJK UNIFIED IDEOGRAPH-5851}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 26009 (\N{CJK UNIFIED IDEOGRAPH-6599}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 23646 (\N{CJK UNIFIED IDEOGRAPH-5C5E}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 20999 (\N{CJK UNIFIED IDEOGRAPH-5207}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21066 (\N{CJK UNIFIED IDEOGRAPH-524A}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 24202 (\N{CJK UNIFIED IDEOGRAPH-5E8A}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 36816 (\N{CJK UNIFIED IDEOGRAPH-8FD0}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21160 (\N{CJK UNIFIED IDEOGRAPH-52A8}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 22411 (\N{CJK UNIFIED IDEOGRAPH-578B}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 22810 (\N{CJK UNIFIED IDEOGRAPH-591A}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 36884 (\N{CJK UNIFIED IDEOGRAPH-9014}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 20056 (\N{CJK UNIFIED IDEOGRAPH-4E58}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 36710 (\N{CJK UNIFIED IDEOGRAPH-8F66}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 36742 (\N{CJK UNIFIED IDEOGRAPH-8F86}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 24037 (\N{CJK UNIFIED IDEOGRAPH-5DE5}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 19994 (\N{CJK UNIFIED IDEOGRAPH-4E1A}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 26426 (\N{CJK UNIFIED IDEOGRAPH-673A}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 22120 (\N{CJK UNIFIED IDEOGRAPH-5668}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 20154 (\N{CJK UNIFIED IDEOGRAPH-4EBA}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 22871 (\N{CJK UNIFIED IDEOGRAPH-5957}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 25104 (\N{CJK UNIFIED IDEOGRAPH-6210}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21697 (\N{CJK UNIFIED IDEOGRAPH-54C1}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 31958 (\N{CJK UNIFIED IDEOGRAPH-7CD6}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 19975 (\N{CJK UNIFIED IDEOGRAPH-4E07}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21544 (\N{CJK UNIFIED IDEOGRAPH-5428}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21253 (\N{CJK UNIFIED IDEOGRAPH-5305}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 35013 (\N{CJK UNIFIED IDEOGRAPH-88C5}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 19987 (\N{CJK UNIFIED IDEOGRAPH-4E13}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 29992 (\N{CJK UNIFIED IDEOGRAPH-7528}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 35774 (\N{CJK UNIFIED IDEOGRAPH-8BBE}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 22791 (\N{CJK UNIFIED IDEOGRAPH-5907}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21488 (\N{CJK UNIFIED IDEOGRAPH-53F0}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 30967 (\N{CJK UNIFIED IDEOGRAPH-78F7}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 30719 (\N{CJK UNIFIED IDEOGRAPH-77FF}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 30707 (\N{CJK UNIFIED IDEOGRAPH-77F3}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 65288 (\N{FULLWIDTH LEFT PARENTHESIS}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 25240 (\N{CJK UNIFIED IDEOGRAPH-6298}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21547 (\N{CJK UNIFIED IDEOGRAPH-542B}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 20116 (\N{CJK UNIFIED IDEOGRAPH-4E94}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 27687 (\N{CJK UNIFIED IDEOGRAPH-6C27}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21270 (\N{CJK UNIFIED IDEOGRAPH-5316}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 20108 (\N{CJK UNIFIED IDEOGRAPH-4E8C}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 65285 (\N{FULLWIDTH PERCENT SIGN}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 65289 (\N{FULLWIDTH RIGHT PARENTHESIS}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 38109 (\N{CJK UNIFIED IDEOGRAPH-94DD}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21512 (\N{CJK UNIFIED IDEOGRAPH-5408}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 37329 (\N{CJK UNIFIED IDEOGRAPH-91D1}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 40092 (\N{CJK UNIFIED IDEOGRAPH-9C9C}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 12289 (\N{IDEOGRAPHIC COMMA}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 20919 (\N{CJK UNIFIED IDEOGRAPH-51B7}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 34255 (\N{CJK UNIFIED IDEOGRAPH-85CF}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 32905 (\N{CJK UNIFIED IDEOGRAPH-8089}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 31934 (\N{CJK UNIFIED IDEOGRAPH-7CBE}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 28860 (\N{CJK UNIFIED IDEOGRAPH-70BC}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 38108 (\N{CJK UNIFIED IDEOGRAPH-94DC}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 30005 (\N{CJK UNIFIED IDEOGRAPH-7535}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 35299 (\N{CJK UNIFIED IDEOGRAPH-89E3}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21021 (\N{CJK UNIFIED IDEOGRAPH-521D}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 32423 (\N{CJK UNIFIED IDEOGRAPH-7EA7}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 24418 (\N{CJK UNIFIED IDEOGRAPH-5F62}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 24577 (\N{CJK UNIFIED IDEOGRAPH-6001}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 22609 (\N{CJK UNIFIED IDEOGRAPH-5851}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 26009 (\N{CJK UNIFIED IDEOGRAPH-6599}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 23646 (\N{CJK UNIFIED IDEOGRAPH-5C5E}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 20999 (\N{CJK UNIFIED IDEOGRAPH-5207}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21066 (\N{CJK UNIFIED IDEOGRAPH-524A}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 24202 (\N{CJK UNIFIED IDEOGRAPH-5E8A}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 36816 (\N{CJK UNIFIED IDEOGRAPH-8FD0}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21160 (\N{CJK UNIFIED IDEOGRAPH-52A8}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 22411 (\N{CJK UNIFIED IDEOGRAPH-578B}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 22810 (\N{CJK UNIFIED IDEOGRAPH-591A}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 36884 (\N{CJK UNIFIED IDEOGRAPH-9014}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 20056 (\N{CJK UNIFIED IDEOGRAPH-4E58}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 36710 (\N{CJK UNIFIED IDEOGRAPH-8F66}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 36742 (\N{CJK UNIFIED IDEOGRAPH-8F86}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 24180 (\N{CJK UNIFIED IDEOGRAPH-5E74}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 26376 (\N{CJK UNIFIED IDEOGRAPH-6708}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 20840 (\N{CJK UNIFIED IDEOGRAPH-5168}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 22269 (\N{CJK UNIFIED IDEOGRAPH-56FD}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 22320 (\N{CJK UNIFIED IDEOGRAPH-5730}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21306 (\N{CJK UNIFIED IDEOGRAPH-533A}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 27604 (\N{CJK UNIFIED IDEOGRAPH-6BD4}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21435 (\N{CJK UNIFIED IDEOGRAPH-53BB}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21516 (\N{CJK UNIFIED IDEOGRAPH-540C}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 26399 (\N{CJK UNIFIED IDEOGRAPH-671F}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 22686 (\N{CJK UNIFIED IDEOGRAPH-589E}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 38271 (\N{CJK UNIFIED IDEOGRAPH-957F}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 29575 (\N{CJK UNIFIED IDEOGRAPH-7387}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21069 (\N{CJK UNIFIED IDEOGRAPH-524D}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 21313 (\N{CJK UNIFIED IDEOGRAPH-5341}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 25351 (\N{CJK UNIFIED IDEOGRAPH-6307}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 26631 (\N{CJK UNIFIED IDEOGRAPH-6807}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 30340 (\N{CJK UNIFIED IDEOGRAPH-7684}) missing from font(s) DejaVu Sans.
+<stdin>:18: UserWarning: Glyph 20363 (\N{CJK UNIFIED IDEOGRAPH-4F8B}) missing from font(s) DejaVu Sans.
+
+
+$ python3 -c 'import pandas as pd; import sys; df = pd.read_excel("/home/ubuntu/qmwu/camel/xbench/benchmark_attachment/数据增长.xls"); print(df.head(10)); print("\nColumns:", df.columns.tolist())'
+                 地区：全国 Unnamed: 1 Unnamed: 2  Unnamed: 3 Unnamed: 4
+0           时间：2025年6月        NaN        NaN         NaN        NaN
+1        工业主要产品产量及增长速度        NaN        NaN         NaN        NaN
+2                   指标         本月         累计  比去年同期增长（%）        NaN
+3                  NaN        NaN        NaN          本月         累计
+4            铁矿石原矿(万吨)     8896.6    50859.8        -8.4       -9.1
+5  磷矿石（折含五氧化二磷30％）(万吨)     1221.1     5854.4        21.3       15.0
+6               原盐(万吨)      698.0     2983.0       -17.0        4.4
+7               饲料(万吨)     2937.7    16062.0         8.1        7.7
+8          精制食用植物油(万吨)      476.9     2546.4         8.0        4.7
+9              成品糖(万吨)       33.7      940.4        31.6        5.7
+
+Columns: ['地区：全国', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4']
+
+
+$ tail -n 40 /home/ubuntu/qmwu/camel/result/20250823_214757/openai/9/data_source_comparison_note.md
+## 国家数据API自动获取数据尝试说明
+
+1. 已尝试通过官方API以CSV和XLS格式直接导出2025年6月工业主要值增长量及增长率国家数据，获得的 national_data_202506.csv 和 .xls 文件实为 HTML 网页内容而非结构化数据，API未返回期望的数据（直接下载返回前端页）。
+2. 由于国家数据平台未开放结构化数据导出，无权访问后端真实API和数据接口，且前端页面嵌入的表格或通过 JavaScript 渲染，当前环境下无法无头浏览器爬取，仅能获得网页 HTML 内容。
+3. 只能通过本地比对已存在的 /home/ubuntu/qmwu/camel/xbench/benchmark_attachment/数据增长.xls 文件，其内容为官方数据愿景实际数据。
+
+## 附件数据文件结构说明
+
+1. 附件 /home/ubuntu/qmwu/camel/xbench/benchmark_attachment/数据增长.xls 头部信息如下：
+   - 行1：地区名称
+   - 行2：时间
+   - 行3：说明性文字
+   - 行4：表头“指标、本月、累计、比去年同期增长(%)”等
+   - 行5起为指标数据记录，每行对应一个工业产品或指标，包含本月值、累计值、比去年同期增长百分比等字段。
+
+2. 示例数据：
+   - 铁矿石原矿(万吨)：本月8896.6，累计50859.8，比去年同期增长-8.4%/-9.1%
+   - 磷矿石（折含五氧化二磷30％）(万吨)：本月1221.1...（其余略）
+
+
+## 数据自动比对结果
+
+1. 已尝试以API方式导出“国家数据”页面指定表格，获取的数据非结构化页面HTML，并未能获得实际产量与增长率数据。
+2. 因不可获得权威且可结构化的web接口或官方导出数据，无法实现自动数据内容对比。
+3. 唯一可用数据为当前已存在的“数据增长.xls”，如需人工对比可参考其表格内指标、产量、本月增长率等字段。如果有将来新数据自动获取途径，应对所有指标逐一比对：指标名称、本月数据、增长率字段是否一致，并记录所有差异。
+
+本次流程未发现可自动获取数据与本地数据的内容级差异，故不产生指标差异报告，所有比对工作基于唯一本地权威附件。
+
